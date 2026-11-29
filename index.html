@@ -134,6 +134,7 @@ section{padding:64px 0}
 .price{background:var(--card);border-radius:var(--r-card);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px}
 .price .amt{font-size:clamp(2.6rem,7vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
 .price .amt small{font-size:1rem;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
+.price .desde{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
 .price ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:12px}
 .price li{display:grid;grid-template-columns:24px 1fr;gap:10px;color:var(--ink-2)}
 .price li svg{width:22px;height:22px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
@@ -277,13 +278,15 @@ footer a{color:var(--ink-2)}
 
 <section id="precio" aria-labelledby="h-precio">
   <div class="wrap">
-    <div class="sec-head"><h2 id="h-precio">Un precio claro. Y una <span class="it">garantía<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span>.</h2></div>
+    <div class="sec-head"><h2 id="h-precio">Un precio a tu medida. Y una <span class="it">garantía<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span>.</h2></div>
     <div class="offer-grid">
       <div class="price">
+        <div class="desde">Desde</div>
         <div class="amt">US$ 300<small>estructura + un sistema</small></div>
         <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>El precio sale del tamaño de tu negocio:</b> cuántos clientes te escriben, por cuántos canales y cuántas soluciones necesitás. Te digo el número exacto en la llamada, antes de empezar.</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>La mitad al empezar</b>, la otra mitad cuando lo ves andando.</span></li>
-          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Los 2 primeros meses incluidos.</b> Después, US$ 47 por mes para que siga funcionando.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Los 2 primeros meses incluidos.</b> Después, desde US$ 47 por mes para que siga funcionando.</span></li>
           <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Sin contrato de permanencia.</b> Si cancelás, te llevás tus datos.</span></li>
         </ul>
       </div>
@@ -313,6 +316,7 @@ footer a{color:var(--ink-2)}
     <details><summary>¿Necesito saber de tecnología?</summary><p>No. Lo armo y lo conecto yo. Vos y tu equipo lo usan desde el celular.</p></details>
     <details><summary>Ya uso una app de turnos o una planilla. ¿La dejo?</summary><p>No hace falta. El panel mira lo que pasa antes: la consulta que escribió y nunca llegó a reservar o comprar.</p></details>
     <details><summary>¿Por qué hay un pago mensual?</summary><p>Porque el panel tiene que seguir funcionando: servidores, la conexión con Instagram y WhatsApp, ajustes y soporte. Los 2 primeros meses van incluidos.</p></details>
+    <details><summary>¿Por qué dice «desde»?</summary><p>Porque no es lo mismo un negocio que atiende solo por Instagram que uno con equipo, tres canales y agenda. Cambia cuánto hay que armar. En la llamada vemos tu caso y te digo el número exacto antes de empezar, sin sorpresas después.</p></details>
     <details><summary>¿Trabajás con mi país?</summary><p>Sí: todo es online. Trabajo con negocios de México, Colombia, Chile, Argentina, Uruguay, Perú y España, entre otros.</p></details>
   </div></div>
 </section>
