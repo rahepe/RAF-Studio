@@ -188,7 +188,7 @@ body {
     font-size: var(--text-sm);
     font-weight: var(--weight-semibold);
     background: var(--accent);
-    color: var(--white);
+    color: #04202E;
     transition: background var(--duration-base) var(--ease-out),
                 box-shadow var(--duration-base) var(--ease-out),
                 transform var(--duration-fast) var(--ease-out);
@@ -483,7 +483,7 @@ body {
   padding: var(--space-4) var(--space-8);
   font-size: var(--text-base);
   background: var(--accent);
-  color: var(--white);
+  color: #04202E;
   box-shadow: var(--shadow-accent);
 }
 
@@ -1696,3 +1696,7 @@ body.is-desktop {
   will-change: transform;
 }
 
+
+/* 29/11: o .btn{display:inline-flex} anulava o display:none do CTA do menu no celular (página com 530 px). */
+@media (max-width: 767px) { .nav__cta { display: none !important; } }
+html, body { overflow-x: clip; }

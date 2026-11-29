@@ -1,1092 +1,342 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="/js/analytics.js"></script>
+<script src="/js/pixel.js"></script>
+<title>RAF Solutions · Que ningún cliente se te pierda entre Instagram y WhatsApp</title>
+<meta name="description" content="Armo la estructura digital de tu negocio y un panel con IA donde cada consulta de Instagram y WhatsApp queda anotada, respondida y con seguimiento. Latinoamérica y España.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.rafsolutions.com.br/">
+<link rel="alternate" hreflang="es" href="https://www.rafsolutions.com.br/">
+<link rel="alternate" hreflang="pt-BR" href="https://www.rafsolutions.com.br/pt/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.rafsolutions.com.br/">
+<meta property="og:title" content="Tus clientes ya te escriben. Que ninguno se pierda.">
+<meta property="og:description" content="Estructura digital y un panel con IA para negocios de servicio en Latinoamérica y España.">
+<meta property="og:image" content="https://www.rafsolutions.com.br/assets/images/painel-pedidos.jpg">
+<meta property="og:locale" content="es_LA">
+<meta property="og:site_name" content="RAF Solutions">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4F7F9">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"RAF Solutions","url":"https://www.rafsolutions.com.br/","image":"https://www.rafsolutions.com.br/assets/images/painel-pedidos.jpg","description":"Estructura digital y panel de consultas con IA para negocios de servicio.","areaServed":["Latinoamérica","España"],"sameAs":["https://www.instagram.com/raf.solution/"]}
+</script>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("/assets/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:900;font-display:swap;src:url("/assets/fonts/playfair-display-900-italic-latin.woff2") format("woff2")}
+:root{
+  --bg:#F4F7F9;--card:#FFFFFF;--ink:#0B1B24;--ink-2:#34474F;--muted:#56666F;
+  --line:#DCE5EA;--line-2:#C6D3DA;
+  --celeste:#38BDF8;--celeste-soft:#E3F5FE;--celeste-ink:#03679C;--on-celeste:#04202E;
+  --alert:#B2410B;--alert-soft:#FFF1E7;--ok:#0F7A4B;--ok-soft:#E5F6EE;
+  --r-card:24px;
+  --shadow:0 18px 40px -18px rgba(11,27,36,.22),0 2px 6px rgba(11,27,36,.05);
+  --shadow-sm:0 8px 20px -10px rgba(11,27,36,.18),0 1px 3px rgba(11,27,36,.05);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-color:var(--line-2) var(--bg)}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:1.0625rem;-webkit-font-smoothing:antialiased;padding-bottom:calc(84px + env(safe-area-inset-bottom));overflow-x:clip}
+::selection{background:var(--celeste);color:var(--on-celeste)}
+a{color:var(--celeste-ink);text-underline-offset:3px;text-decoration-thickness:1.5px}
+:focus-visible{outline:3px solid var(--celeste-ink);outline-offset:3px;border-radius:8px}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.08;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.6vw + .5rem,4rem)}
+h2{font-size:clamp(1.75rem,3.6vw + .6rem,2.75rem)}
+h3{font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
+p{text-wrap:pretty}
+.it{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:900;letter-spacing:-.01em;position:relative;white-space:nowrap;margin-inline:.06em .02em}
+.it svg{position:absolute;left:-2%;bottom:-.2em;width:104%;height:.42em;overflow:visible;pointer-events:none}
+.it path,.it use{fill:none;stroke:var(--celeste);stroke-width:5;stroke-linecap:round}
+.lead{font-size:clamp(1.05rem,1vw + .8rem,1.2rem);color:var(--ink-2);max-width:60ch}
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16946945855"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-16946945855');
-    gtag('config', 'G-QXXSPD1H2J');
-  </script>
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem;color:var(--ink);text-decoration:none}
+.brand b{color:var(--celeste-ink)}
+.nav{display:none;gap:26px;font-weight:600;font-size:.95rem}
+.nav a{color:var(--ink-2);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.top-cta{font-weight:700;font-size:.95rem;text-decoration:none;color:var(--ink);padding:9px 16px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--card);white-space:nowrap}
+.top-cta:hover{border-color:var(--ink)}
 
-  <!-- Event snippet for Contato conversion -->
-  <script>
-    function gtag_report_conversion(url) {
-      var callback = function () {
-        if (typeof(url) != 'undefined') {
-          window.location = url;
-        }
-      };
-      gtag('event', 'conversion', {
-          'send_to': 'AW-16946945855/K8UOCK7uhLwaEL--95A_',
-          'event_callback': callback
-      });
-      return false;
-    }
-  </script>
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;border:0;background:var(--celeste);color:var(--on-celeste);font-weight:800;font-size:1.05rem;letter-spacing:-.01em;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px -12px rgba(11,27,36,.35);transition:transform .2s var(--ease),box-shadow .2s var(--ease),background .2s}
+.btn:hover{background:#5CCBFA;transform:translateY(-1px)}
+.btn.ghost{background:var(--card);color:var(--ink);border:1.5px solid var(--line-2);box-shadow:none}
+.btn.ghost:hover{border-color:var(--ink);background:var(--card)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{background:#1A2E39}
+.btn svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.with-rafa{display:flex;align-items:center;gap:10px;font-size:.92rem;color:var(--muted)}
+.with-rafa img{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none}
 
-  <!-- Meta Pixel Code -->
-  <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '1923414711968714');
-    fbq('track', 'PageView');
-  </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=1923414711968714&ev=PageView&noscript=1"
-  /></noscript>
-  <!-- End Meta Pixel Code -->
+section{padding:64px 0}
+.sec-head{max-width:760px;margin-bottom:32px}
+.sec-head h2{margin-bottom:12px}
+.band{background:var(--card);border-block:1px solid var(--line)}
 
-  <!-- ─── SEO ───────────────────────────────── -->
-  <title>RAF IA Solutions: Soluções em Tecnologia Sob Medida</title>
-  <meta name="description" content="Desenhamos soluções com tecnologia pro seu negócio: sites, automação, painéis de gestão e sistemas sob medida pro seu processo, aproximando sua empresa da excelência." />
-  <meta name="keywords" content="tecnologia para empresas, automação com IA, CRM personalizado, dashboard de gestão, criação de sites, site profissional, agência digital, landing page, SEO, site para empresas, site para dentistas, site para advogados, site para imobiliárias" />
-  <meta name="robots" content="index, follow" />
-  <meta name="author" content="RAF IA Solutions" />
-  <link rel="canonical" href="https://rafsolutions.com.br/" />
+/* hero */
+.hero{padding:28px 0 56px}
+.hero-grid{display:grid;gap:32px;align-items:center}
+.hero h1{margin-bottom:16px}
+.hero .lead{margin-bottom:26px}
+.doors{display:grid;gap:12px;margin-bottom:18px}
+.door{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:16px 18px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow-sm);transition:border-color .2s,transform .2s var(--ease)}
+.door:hover{border-color:var(--ink);transform:translateY(-1px)}
+.door b{display:block;font-size:1.08rem;letter-spacing:-.01em}
+.door span{display:block;font-size:.92rem;color:var(--muted);margin-top:2px}
+.door i{width:44px;height:44px;border-radius:50%;background:var(--celeste);display:grid;place-items:center}
+.door i svg{width:20px;height:20px;stroke:var(--on-celeste);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.door.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.door.main span{color:#B9CDD6}
+.hero-shot{position:relative}
+.hero-shot img{border-radius:var(--r-card);box-shadow:var(--shadow);background:#fff}
+.real{position:absolute;left:14px;bottom:-14px;background:var(--card);border-radius:999px;padding:8px 14px 8px 10px;box-shadow:var(--shadow-sm);font-size:.86rem;font-weight:700;display:flex;align-items:center;gap:8px}
+.real::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
 
-  <!-- ─── Open Graph ────────────────────────── -->
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content="https://rafsolutions.com.br/" />
-  <meta property="og:title"       content="RAF IA Solutions: Soluções em Tecnologia Sob Medida" />
-  <meta property="og:description" content="Desenhamos soluções com tecnologia pro seu negócio: sites, automação, painéis de gestão e sistemas sob medida, aproximando sua empresa da excelência." />
-  <meta property="og:image"       content="https://rafsolutions.com.br/assets/images/og-image.jpg" />
-  <meta property="og:locale"      content="pt_BR" />
-  <meta property="og:site_name"   content="RAF IA Solutions" />
+/* camino */
+.path{display:grid;gap:0;position:relative;counter-reset:none}
+.step{display:grid;grid-template-columns:40px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.step::before{content:"";position:absolute;left:19px;top:40px;bottom:0;width:2px;background:var(--line-2)}
+.step:last-child::before{display:none}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--card);border:2px solid var(--ink);display:grid;place-items:center;position:relative;z-index:1}
+.dot svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.step h3{margin:8px 0 6px}
+.leak{display:block;color:var(--alert);font-weight:600;font-size:.95rem;margin-bottom:6px}
+.fix{display:block;color:var(--ink-2);font-size:.97rem}
+.fix b{color:var(--ink)}
 
-  <!-- ─── Twitter Card ─────────────────────── -->
-  <meta name="twitter:card"        content="summary_large_image" />
-  <meta name="twitter:title"       content="RAF IA Solutions: Soluções em Tecnologia Sob Medida" />
-  <meta name="twitter:description" content="Sites, automação e sistemas de gestão sob medida, aproximando sua empresa da excelência." />
-  <meta name="twitter:image"       content="https://rafsolutions.com.br/assets/images/og-image.jpg" />
+/* casos */
+.cases{display:grid;gap:18px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.case:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.case .shot{background:#EEF3F5;aspect-ratio:16/10;overflow:hidden}
+.case .shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.case-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.case-body p{color:var(--ink-2);font-size:.97rem}
+.case-body .go{margin-top:auto;padding-top:8px;font-weight:700;font-size:.92rem;color:var(--celeste-ink)}
 
-  <!-- ─── Favicon ──────────────────────────── -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+/* cómo trabajo */
+.how{display:grid;gap:18px}
+.how-item{border-top:2px solid var(--ink);padding-top:16px}
+.how-item small{display:block;font-weight:700;color:var(--celeste-ink);font-size:.92rem;margin-bottom:6px}
+.how-item p{color:var(--ink-2);margin-top:6px}
 
-  <!-- ─── Fonts ────────────────────────────── -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+/* oferta */
+.offer-grid{display:grid;gap:18px}
+.price{background:var(--card);border-radius:var(--r-card);border:1px solid var(--line);box-shadow:var(--shadow);padding:24px}
+.price .amt{font-size:clamp(2.6rem,7vw,3.4rem);font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.price .amt small{font-size:1rem;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:6px}
+.price ul{list-style:none;margin:18px 0 0;display:flex;flex-direction:column;gap:12px}
+.price li{display:grid;grid-template-columns:24px 1fr;gap:10px;color:var(--ink-2)}
+.price li svg{width:22px;height:22px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.price li b{color:var(--ink)}
+.guarantee{background:var(--celeste);color:var(--on-celeste);border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;gap:12px}
+.guarantee h3{font-size:1.5rem;letter-spacing:-.03em}
+.guarantee p{color:#08324A}
+.guarantee a{color:var(--on-celeste);font-weight:800}
 
-  <!-- ─── CSS ──────────────────────────────── -->
-  <link rel="stylesheet" href="css/reset.css" />
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/main.css?v=10" />
+/* rafa */
+.me{display:grid;gap:22px;align-items:center}
+.me img{width:140px;height:140px;border-radius:50%;object-fit:cover;box-shadow:var(--shadow-sm)}
+.me p{color:var(--ink-2);max-width:62ch}
+.me p+p{margin-top:10px}
 
-  <!-- ─── Structured Data ──────────────────── -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "name": "RAF IA Solutions",
-    "description": "Empresa de tecnologia e IA que resolve o que trava o crescimento digital de um negócio: sites, automação, painéis de gestão e soluções sob medida.",
-    "url": "https://rafsolutions.com.br",
-    "telephone": "+55-55-991057186",
-    "email": "contato@rafsolutions.com.br",
-    "areaServed": "BR",
-    "priceRange": "$$",
-    "serviceType": [
-      "Criação de Sites",
-      "Automação com IA",
-      "Painéis de Gestão e CRM",
-      "Landing Pages",
-      "Redesign de Sites",
-      "SEO Técnico"
-    ]
-  }
-  </script>
+/* faq */
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:700;font-size:1.08rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:6px;top:50%;width:12px;height:12px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .25s var(--ease)}
+details[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
+details p{padding:0 0 20px;color:var(--ink-2);max-width:68ch}
+
+.close{background:var(--celeste);color:var(--on-celeste)}
+.close h2{max-width:20ch;margin-bottom:14px}
+.close p{color:#08324A;max-width:52ch;margin-bottom:24px;font-size:1.1rem}
+.close .row{display:flex;flex-wrap:wrap;gap:12px}
+.close .btn.ghost{background:transparent;border-color:var(--on-celeste);color:var(--on-celeste)}
+footer{padding:28px 0 36px;font-size:.9rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer a{color:var(--ink-2)}
+
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transition:transform .35s var(--ease)}
+.sticky .btn{width:100%;max-width:520px;margin-inline:auto;display:flex}
+.sticky.off{transform:translateY(110%)}
+
+@media (min-width:860px){
+  body{padding-bottom:0}
+  .sticky{display:none}
+  .nav{display:flex}
+  .hero{padding:44px 0 88px}
+  .hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}
+  .hero-shot{margin-right:-40px}
+  section{padding:96px 0}
+  .path{grid-template-columns:repeat(5,1fr);gap:18px}
+  .step{grid-template-columns:1fr;gap:12px;padding-bottom:0;align-content:start}
+  .step::before{left:40px;right:-18px;top:19px;bottom:auto;width:auto;height:2px}
+  .cases{grid-template-columns:repeat(3,1fr)}
+  .how{grid-template-columns:repeat(3,1fr);gap:32px}
+  .offer-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .me{grid-template-columns:auto 1fr;gap:32px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
-
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="trazo" d="M2 8 C 40 2, 90 2, 140 6 S 200 10, 238 4"/></defs></svg>
 
-  <!-- ─── Scroll Progress Bar ──────────────── -->
-  <div id="scroll-progress" class="scroll-progress" role="progressbar" aria-label="Progresso de leitura da página"></div>
-
-  <!-- ─── Navigation ───────────────────────── -->
-  <nav id="nav" class="nav" role="navigation" aria-label="Navegação principal">
-    <div class="nav__inner">
-
-      <a href="#hero" class="nav__logo" aria-label="RAF IA Solutions: Página inicial">
-        RAF IA Solutions<span class="nav__logo-dot" aria-hidden="true"></span>
-      </a>
-
-      <ul class="nav__links" role="list">
-        <li><a href="#problema"  class="nav__link">Problema</a></li>
-        <li><a href="#beneficios" class="nav__link">Benefícios</a></li>
-        <li><a href="#servicos"  class="nav__link">Serviços</a></li>
-        <li><a href="#portfolio" class="nav__link">Portfólio</a></li>
-        <li><a href="#processo"  class="nav__link">Processo</a></li>
-        <li><a href="#faq"       class="nav__link">FAQ</a></li>
-      </ul>
-
-      <a href="#contato" class="nav__cta btn btn--primary" id="nav-cta">
-        Solicitar proposta
-      </a>
-
-      <button
-        id="nav-hamburger"
-        class="nav__hamburger"
-        aria-label="Abrir menu de navegação"
-        aria-expanded="false"
-        aria-controls="nav-mobile-menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- ─── Mobile Menu ───────────────────────── -->
-  <div id="nav-mobile-menu" class="nav__mobile-menu" role="dialog" aria-label="Menu de navegação">
-    <a href="#problema"   class="nav__mobile-link">Problema</a>
-    <a href="#beneficios" class="nav__mobile-link">Benefícios</a>
-    <a href="#servicos"   class="nav__mobile-link">Serviços</a>
-    <a href="#portfolio"  class="nav__mobile-link">Portfólio</a>
-    <a href="#processo"   class="nav__mobile-link">Processo</a>
-    <a href="#faq"        class="nav__mobile-link">FAQ</a>
-    <a href="#contato"    class="nav__mobile-cta">Solicitar proposta</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="/">RAF <b>Solutions</b></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#camino">Qué arreglo</a>
+      <a href="#casos">Casos</a>
+      <a href="#precio">Precio</a>
+      <a href="/es/blog">Blog</a>
+    </nav>
+    <a class="top-cta" href="https://analise.rafsolutions.com.br/es/clinicas/?utm_source=site#agenda" data-cta="header">Agendá 20 min</a>
   </div>
+</header>
 
-  <div id="smooth-wrapper">
-    <div id="smooth-content">
-      <main id="main-content">
-
-    <!-- ══════════════════════════════════════
-         01 — HERO
-    ══════════════════════════════════════ -->
-    <section id="hero" class="hero" aria-label="Apresentação da RAF IA Solutions">
-
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__orb hero__orb--1"></div>
-        <div class="hero__orb hero__orb--2"></div>
-        <div class="hero__grid"></div>
-        <div class="hero__noise"></div>
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <h1 id="h1">Tus clientes ya te escriben. Que <span class="it">ninguno<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span> se&nbsp;pierda.</h1>
+      <p class="lead">Armo la estructura digital de tu negocio y un panel con IA donde cada consulta de Instagram y WhatsApp queda anotada, respondida y con seguimiento. Para negocios de servicio en Latinoamérica y España.</p>
+      <div class="doors">
+        <a class="door main" href="https://analise.rafsolutions.com.br/es/clinicas/?utm_source=site" data-cta="hero_clinica"><div><b>Tengo una clínica</b><span>Estética, dermatología o cosmetología. Hacé la cuenta en 10 segundos.</span></div><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+        <a class="door" href="https://analise.rafsolutions.com.br/es/diagnostico/?utm_source=site" data-cta="hero_otro"><div><b>Tengo otro negocio</b><span>Diagnóstico gratis: por dónde se te van los clientes.</span></div><i><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
       </div>
-
-      <div class="hero__inner">
-
-        <!-- Content -->
-        <div class="hero__content reveal">
-          <div class="hero__badge" aria-label="Soluções sob medida, não pacotes prontos">
-            <span class="hero__badge-dot" aria-hidden="true"></span>
-            Soluções sob medida, não pacotes prontos
-          </div>
-
-          <h1 class="hero__headline">
-            Sua operação não trava por falta de esforço.<br />
-            <em>Trava por falta do sistema certo.</em>
-          </h1>
-
-          <p class="hero__subheadline">
-            Do pedido ao contrato fechado, identificamos onde sua indústria ou
-            distribuidora perde margem pra ineficiência, e construímos a
-            tecnologia que blinda sua operação: site, automação ou sistema de
-            gestão, sob medida pro seu processo.
-          </p>
-
-          <div class="hero__actions">
-            <a
-              href="#contato"
-              class="btn btn--primary btn--large"
-              id="hero-cta-primary"
-              aria-label="Solicitar proposta da RAF IA Solutions"
-            >
-              Solicitar proposta
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
-            <a
-              href="#portfolio"
-              class="btn btn--secondary btn--large"
-              id="hero-cta-secondary"
-            >
-              Ver portfólio
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         02 — PROBLEMA
-    ══════════════════════════════════════ -->
-    <section id="problema" class="section section--dark" aria-labelledby="problema-title">
-      <div class="container">
-
-        <header class="section__header reveal">
-          <p class="eyebrow">A realidade que ninguém conta</p>
-          <h2 id="problema-title" class="section__title">
-            Ficar como está parece seguro.<br />
-            Mas custa clientes todos os dias.
-          </h2>
-          <p class="section__subtitle">
-            Enquanto seu negócio não resolve o que trava o crescimento digital,
-            seus concorrentes estão conquistando os clientes que deveriam ser seus.
-          </p>
-        </header>
-
-        <div class="problem__grid">
-
-          <article class="problem__card reveal" aria-labelledby="problem-1-title">
-            <div class="problem__card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9.5 12l2 2 4-4"/></svg>
-            </div>
-            <h3 id="problem-1-title" class="problem__card-title">Credibilidade decidida em segundos</h3>
-            <p class="problem__card-text">
-              Pesquisa de credibilidade web da Stanford University mostra que cerca de 75% dos
-              usuários julgam se podem confiar numa empresa pela qualidade do site, antes de
-              ler qualquer conteúdo. Um site amador já responde essa pergunta por você, errado.
-            </p>
-          </article>
-
-          <article class="problem__card reveal" aria-labelledby="problem-2-title">
-            <div class="problem__card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
-            </div>
-            <h3 id="problem-2-title" class="problem__card-title">Cada minuto de demora custa cliente</h3>
-            <p class="problem__card-text">
-              Um estudo publicado na Harvard Business Review mostra que um lead contatado em
-              até 5 minutos tem 21x mais chance de virar cliente do que um contatado em 30
-              minutos. Se o seu follow-up ainda é na mão, na agenda de papel ou na planilha
-              solta, esse relógio já está correndo contra você.
-            </p>
-          </article>
-
-          <article class="problem__card reveal" aria-labelledby="problem-3-title">
-            <div class="problem__card-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
-            </div>
-            <h3 id="problem-3-title" class="problem__card-title">Quem se atualiza primeiro, fica com o cliente</h3>
-            <p class="problem__card-text">
-              Quando alguém pesquisa sua empresa e encontra informação desatualizada, ou
-              nenhuma presença séria, a decisão não espera, ela vai pro concorrente que
-              parece mais organizado. Atualizar seu processo não é opcional, é o que decide
-              quem fica com o cliente daqui pra frente.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         03 — BENEFÍCIOS
-    ══════════════════════════════════════ -->
-    <section id="beneficios" class="section section--darker" aria-labelledby="beneficios-title">
-      <div class="container">
-
-        <header class="section__header reveal">
-          <p class="eyebrow">O que muda no seu dia a dia</p>
-          <h2 id="beneficios-title" class="section__title">
-            A gente não faz o trabalho por você.<br />Facilita você fazer melhor, todo dia.
-          </h2>
-          <p class="section__subtitle">
-            Não prometemos resultado garantido, ninguém sério consegue prometer isso.
-            Construímos a ferramenta certa pro seu processo e guiamos você a melhorar
-            com ela, um passo de cada vez.
-          </p>
-        </header>
-
-        <div class="benefits__grid">
-
-          <article class="benefit-card reveal" aria-labelledby="benefit-1-title">
-            <div class="benefit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-            </div>
-            <h3 id="benefit-1-title" class="benefit-card__title">Uma base que facilita a confiança</h3>
-            <p class="benefit-card__text">
-              Um site bem construído facilita a primeira impressão do seu negócio.
-              A confiança de verdade você constrói no atendimento, mas a base
-              deixa de atrapalhar esse trabalho.
-            </p>
-          </article>
-
-          <article class="benefit-card reveal" aria-labelledby="benefit-2-title">
-            <div class="benefit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.99 1.18 2 2 0 013 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
-            </div>
-            <h3 id="benefit-2-title" class="benefit-card__title">Mais chance de virar contato</h3>
-            <p class="benefit-card__text">
-              Uma estrutura pensada pra conversão facilita o visitante dar o próximo
-              passo. Não garantimos quantidade de lead, isso depende do seu produto
-              e do seu atendimento, mas a estrutura para de atrapalhar essa chance.
-            </p>
-          </article>
-
-          <article class="benefit-card reveal" aria-labelledby="benefit-3-title">
-            <div class="benefit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-            </div>
-            <h3 id="benefit-3-title" class="benefit-card__title">A base técnica pra competir no Google</h3>
-            <p class="benefit-card__text">
-              Boas práticas técnicas de SEO facilitam o Google entender e posicionar
-              o seu site. Não garantimos posição nem prazo, construímos a base certa
-              pra você competir por ela.
-            </p>
-          </article>
-
-          <article class="benefit-card reveal" aria-labelledby="benefit-4-title">
-            <div class="benefit-card__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>
-            </div>
-            <h3 id="benefit-4-title" class="benefit-card__title">Menos trabalho manual repetitivo</h3>
-            <p class="benefit-card__text">
-              Automação cuida do repetitivo (agendamento, follow-up, notificação)
-              pra sobrar tempo pro que só você e sua equipe sabem fazer. A gente
-              monta a ferramenta, quem toca o negócio continua sendo vocês.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         04 — SERVIÇOS
-    ══════════════════════════════════════ -->
-    <section id="servicos" class="section section--dark" aria-labelledby="servicos-title">
-      <div class="container">
-
-        <header class="section__header reveal">
-          <p class="eyebrow">O que fazemos</p>
-          <h2 id="servicos-title" class="section__title">
-            Desenhamos soluções com tecnologia,<br />aproximando sua empresa da excelência.
-          </h2>
-          <p class="section__subtitle">
-            Cada solução nasce do seu processo, não de um pacote fechado. Site,
-            automação ou sistema de gestão, o que o seu processo pedir pra chegar
-            mais perto da excelência.
-          </p>
-        </header>
-
-        <div class="services__grid">
-
-          <article class="service-card reveal" aria-labelledby="service-1-title">
-            <p class="service-card__number">01</p>
-            <h3 id="service-1-title" class="service-card__title">Sites Profissionais e Responsivos</h3>
-            <p class="service-card__text">
-              A porta de entrada mais comum: site completo, rápido e sob medida
-              pra identidade do seu negócio, construído pra facilitar a conversão
-              de visitante em contato desde a primeira visita.
-            </p>
-            <span class="service-card__tag">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/></svg>
-              Porta de entrada
-            </span>
-          </article>
-
-          <article class="service-card reveal" aria-labelledby="service-2-title">
-            <p class="service-card__number">02</p>
-            <h3 id="service-2-title" class="service-card__title">Automação com IA</h3>
-            <p class="service-card__text">
-              Agendamento automático, resposta e qualificação de lead no WhatsApp,
-              notificação de status. A IA cuida do repetitivo enquanto você foca
-              em atender.
-            </p>
-          </article>
-
-          <article class="service-card reveal" aria-labelledby="service-3-title">
-            <p class="service-card__number">03</p>
-            <h3 id="service-3-title" class="service-card__title">Painéis de Gestão e CRM</h3>
-            <p class="service-card__text">
-              Dashboards e sistemas sob medida pra organizar clientes, pedidos e
-              operação do seu jeito, sem depender de planilha solta ou papel.
-            </p>
-          </article>
-
-          <article class="service-card reveal" aria-labelledby="service-4-title">
-            <p class="service-card__number">04</p>
-            <h3 id="service-4-title" class="service-card__title">Redesign e Modernização</h3>
-            <p class="service-card__text">
-              Transformamos o que já existe (site, planilha, processo manual) num
-              ativo digital moderno e eficiente. Mantemos o que funciona, eliminamos
-              o que trava.
-            </p>
-          </article>
-
-          <article class="service-card reveal" aria-labelledby="service-5-title">
-            <p class="service-card__number">05</p>
-            <h3 id="service-5-title" class="service-card__title">SEO Técnico e Performance</h3>
-            <p class="service-card__text">
-              Estrutura semântica, metatags, dados estruturados, velocidade de
-              carregamento e boas práticas de indexação, aplicados a qualquer
-              solução que a gente entregar.
-            </p>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         05 — PORTFÓLIO
-    ══════════════════════════════════════ -->
-    <section id="portfolio" class="section section--darker" aria-labelledby="portfolio-title">
-      <div class="container">
-
-        <header class="section__header reveal">
-          <p class="eyebrow">Trabalhos recentes</p>
-          <h2 id="portfolio-title" class="section__title">
-            Cada projeto nasce de um processo diferente,<br />não de um molde.
-          </h2>
-          <p class="section__subtitle">
-            O primeiro passo de cada relação: soluções desenhadas pra facilitar
-            resultado real pros negócios dos nossos clientes, não só impressionar
-            visualmente. Uma seleção de alguns projetos, não o portfólio completo.
-            Arraste pro lado pra ver mais.
-          </p>
-        </header>
-
-        <div class="portfolio__grid">
-
-          <a href="https://raf-ai-solutions.vercel.app/" target="_blank" rel="noopener" class="portfolio-card reveal" aria-labelledby="portfolio-1-title">
-            <div class="portfolio-card__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="portfolio-card__shot">
-              <img
-                src="assets/images/portfolio-hub.jpg"
-                alt="Página inicial do RAF AI HUB, plataforma própria de CRM, agenda e automações"
-                class="portfolio-card__image"
-                loading="lazy"
-                width="1600"
-                height="1000"
-              />
-              <div class="portfolio-card__overlay">
-                <p class="portfolio-card__description">
-                  Plataforma própria de gestão: CRM, agenda, operação e automações num único lugar, em produção real.
-                </p>
-              </div>
-            </div>
-            <div class="portfolio-card__footer">
-              <p class="portfolio-card__industry">Produto Próprio · SaaS</p>
-              <h3 id="portfolio-1-title" class="portfolio-card__name">RAF AI HUB</h3>
-              <p class="portfolio-card__link-hint">Visitar plataforma ao vivo →</p>
-            </div>
-          </a>
-
-          <a href="https://webapp-mu-umber.vercel.app/" target="_blank" rel="noopener" class="portfolio-card reveal" aria-labelledby="portfolio-2-title">
-            <div class="portfolio-card__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="portfolio-card__shot">
-              <img
-                src="assets/images/portfolio-nusa-dua.jpg"
-                alt="Site da Nusa Dua Surf Travel com vídeo de surf em tela cheia"
-                class="portfolio-card__image"
-                loading="lazy"
-                width="1600"
-                height="1000"
-              />
-              <div class="portfolio-card__overlay">
-                <p class="portfolio-card__description">
-                  Site institucional com vídeo em tela cheia e painel administrativo próprio pra gestão de pacotes de viagem.
-                </p>
-              </div>
-            </div>
-            <div class="portfolio-card__footer">
-              <p class="portfolio-card__industry">Turismo & Viagens</p>
-              <h3 id="portfolio-2-title" class="portfolio-card__name">Nusa Dua Surf Travel</h3>
-              <p class="portfolio-card__link-hint">Visitar site ao vivo →</p>
-            </div>
-          </a>
-
-          <a href="https://fibra-lavanderia-preview.vercel.app/" target="_blank" rel="noopener" class="portfolio-card reveal" aria-labelledby="portfolio-3-title">
-            <div class="portfolio-card__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="portfolio-card__shot">
-              <img
-                src="assets/images/portfolio-wagner.jpg"
-                alt="Site institucional da Fibra Lavanderia Industrial"
-                class="portfolio-card__image"
-                loading="lazy"
-                width="1600"
-                height="1000"
-              />
-              <div class="portfolio-card__overlay">
-                <p class="portfolio-card__description">
-                  Portal institucional B2B pra lavanderia industrial: serviços, segmentos atendidos e captação de orçamento.
-                </p>
-              </div>
-            </div>
-            <div class="portfolio-card__footer">
-              <p class="portfolio-card__industry">B2B · Lavanderia Industrial</p>
-              <h3 id="portfolio-3-title" class="portfolio-card__name">Fibra Lavanderia Industrial · Curitiba</h3>
-              <p class="portfolio-card__link-hint">Visitar site ao vivo →</p>
-            </div>
-          </a>
-
-          <a href="demo/crm-demo.html" target="_blank" rel="noopener" class="portfolio-card reveal" aria-labelledby="portfolio-4-title">
-            <div class="portfolio-card__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="portfolio-card__shot">
-              <img
-                src="assets/images/portfolio-crm-demo.jpg"
-                alt="Demonstração de um módulo de CRM com pipeline de vendas em kanban"
-                class="portfolio-card__image"
-                loading="lazy"
-                width="1600"
-                height="1000"
-              />
-              <div class="portfolio-card__overlay">
-                <p class="portfolio-card__description">
-                  Módulo de CRM com pipeline em kanban, indicadores e ficha de cliente. Demonstração com dados fictícios.
-                </p>
-              </div>
-            </div>
-            <div class="portfolio-card__footer">
-              <p class="portfolio-card__industry">Sistema de Gestão · Demonstração</p>
-              <h3 id="portfolio-4-title" class="portfolio-card__name">CRM</h3>
-              <p class="portfolio-card__link-hint">Abrir demonstração →</p>
-            </div>
-          </a>
-
-          <article class="portfolio-card portfolio-card--static reveal" aria-labelledby="portfolio-5-title">
-            <div class="portfolio-card__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="portfolio-card__shot">
-              <img
-                src="assets/images/portfolio-estetica.jpg"
-                alt="Site premium com identidade dark and gold para um espaço de estética e depilação"
-                class="portfolio-card__image"
-                loading="lazy"
-                width="1600"
-                height="1000"
-              />
-              <div class="portfolio-card__overlay">
-                <p class="portfolio-card__description">
-                  Identidade dark and gold e presença digital completa para elevar a reputação de um espaço de estética.
-                </p>
-              </div>
-            </div>
-            <div class="portfolio-card__footer">
-              <p class="portfolio-card__industry">Estética & Depilação</p>
-              <h3 id="portfolio-5-title" class="portfolio-card__name">Espaço de Estética · Florianópolis</h3>
-              <p class="portfolio-card__link-hint portfolio-card__link-hint--muted">Conceito visual</p>
-            </div>
-          </article>
-
-          <article class="portfolio-card portfolio-card--static reveal" aria-labelledby="portfolio-6-title">
-            <div class="portfolio-card__bar" aria-hidden="true">
-              <span></span><span></span><span></span>
-            </div>
-            <div class="portfolio-card__shot">
-              <img
-                src="assets/images/portfolio-odontologia.jpg"
-                alt="Site premium com identidade creme e dourado para uma clínica de odontologia estética"
-                class="portfolio-card__image"
-                loading="lazy"
-                width="1600"
-                height="1000"
-              />
-              <div class="portfolio-card__overlay">
-                <p class="portfolio-card__description">
-                  Sistema visual premium e site para uma clínica de odontologia estética de alto padrão.
-                </p>
-              </div>
-            </div>
-            <div class="portfolio-card__footer">
-              <p class="portfolio-card__industry">Odontologia Estética</p>
-              <h3 id="portfolio-6-title" class="portfolio-card__name">Clínica de Odontologia · Florianópolis</h3>
-              <p class="portfolio-card__link-hint portfolio-card__link-hint--muted">Conceito visual</p>
-            </div>
-          </article>
-
-        </div>
-
-        <div style="text-align:center; margin-top: var(--space-12);" class="reveal">
-          <a
-            href="#contato"
-            class="btn btn--ghost btn--large"
-            id="portfolio-cta"
-          >
-            Quero uma solução assim pro meu negócio
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         06 — PROCESSO
-    ══════════════════════════════════════ -->
-    <section id="processo" class="section section--dark" aria-labelledby="processo-title">
-      <div class="container">
-
-        <header class="section__header reveal">
-          <p class="eyebrow">Como trabalhamos</p>
-          <h2 id="processo-title" class="section__title">
-            Um processo claro, transparente<br />e sem surpresas.
-          </h2>
-          <p class="section__subtitle">
-            Do primeiro contato à entrega final, você sabe exatamente o que
-            acontece em cada etapa, e o resultado é sempre o combinado.
-          </p>
-        </header>
-
-        <div class="process__steps">
-
-          <div class="process-step reveal" aria-labelledby="step-1-title">
-            <div class="process-step__number" aria-hidden="true">01</div>
-            <h3 id="step-1-title" class="process-step__title">Descoberta</h3>
-            <p class="process-step__text">
-              Mergulhamos no seu negócio, público-alvo e objetivos para entender qual
-              solução seu negócio realmente precisa.
-            </p>
-          </div>
-
-          <div class="process-step reveal" aria-labelledby="step-2-title">
-            <div class="process-step__number" aria-hidden="true">02</div>
-            <h3 id="step-2-title" class="process-step__title">Estratégia</h3>
-            <p class="process-step__text">
-              Definimos a estrutura, jornada do usuário e conteúdo estratégico que vai
-              gerar conversões.
-            </p>
-          </div>
-
-          <div class="process-step reveal" aria-labelledby="step-3-title">
-            <div class="process-step__number" aria-hidden="true">03</div>
-            <h3 id="step-3-title" class="process-step__title">Design</h3>
-            <p class="process-step__text">
-              Criamos um design único, moderno e alinhado à identidade da sua marca.
-              Você aprova antes de codar.
-            </p>
-          </div>
-
-          <div class="process-step reveal" aria-labelledby="step-4-title">
-            <div class="process-step__number" aria-hidden="true">04</div>
-            <h3 id="step-4-title" class="process-step__title">Desenvolvimento</h3>
-            <p class="process-step__text">
-              Desenvolvemos com código limpo, rápido, semântico e otimizado para
-              SEO e performance.
-            </p>
-          </div>
-
-          <div class="process-step reveal" aria-labelledby="step-5-title">
-            <div class="process-step__number" aria-hidden="true">05</div>
-            <h3 id="step-5-title" class="process-step__title">Lançamento</h3>
-            <p class="process-step__text">
-              Publicamos, testamos em todos os dispositivos e garantimos que tudo
-              está funcionando perfeitamente.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         07 — FAQ
-    ══════════════════════════════════════ -->
-    <section id="faq" class="section section--darker" aria-labelledby="faq-title">
-      <div class="container">
-
-        <header class="section__header reveal">
-          <p class="eyebrow">Dúvidas frequentes</p>
-          <h2 id="faq-title" class="section__title">
-            Tudo o que você precisa saber<br />antes de começar.
-          </h2>
-          <p class="section__subtitle">
-            Respondemos as perguntas mais comuns para que você tome a
-            melhor decisão com total confiança.
-          </p>
-        </header>
-
-        <div class="faq__list reveal" role="list">
-
-          <div class="faq-item" role="listitem">
-            <button class="faq-item__trigger" aria-expanded="false" id="faq-q0">
-              <span class="faq-item__question">Vocês são uma agência de sites?</span>
-              <span class="faq-item__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              </span>
-            </button>
-            <div class="faq-item__body" role="region" aria-labelledby="faq-q0">
-              <p class="faq-item__answer">
-                Não. Somos uma empresa de tecnologia e IA que resolve o que trava o seu
-                negócio de crescer no digital. O site costuma ser o primeiro passo, mas
-                o que construímos vai até automação, painéis de gestão e sistemas sob
-                medida, conforme o problema pedir.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item" role="listitem">
-            <button class="faq-item__trigger" aria-expanded="false" id="faq-q1">
-              <span class="faq-item__question">Quanto custa uma solução?</span>
-              <span class="faq-item__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              </span>
-            </button>
-            <div class="faq-item__body" role="region" aria-labelledby="faq-q1">
-              <p class="faq-item__answer">
-                O investimento varia de acordo com a complexidade e os objetivos do projeto.
-                Soluções mais simples começam a partir de um valor acessível, projetos mais
-                completos são precificados sob medida. Cada real investido é pensado pra
-                facilitar retorno real pro seu negócio, não gasto à toa. Entre em contato
-                para receber uma proposta personalizada sem compromisso.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item" role="listitem">
-            <button class="faq-item__trigger" aria-expanded="false" id="faq-q2">
-              <span class="faq-item__question">Quanto tempo leva pra ficar pronto?</span>
-              <span class="faq-item__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              </span>
-            </button>
-            <div class="faq-item__body" role="region" aria-labelledby="faq-q2">
-              <p class="faq-item__answer">
-                O prazo varia com o tipo e a complexidade da solução. Sites e landing pages costumam
-                sair mais rápido (2 a 3 dias úteis, landing pages em até 24 horas), automações e
-                sistemas mais completos pedem mais tempo de desenvolvimento. Trabalhamos com agilidade
-                sem comprometer a qualidade que seu negócio exige.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item" role="listitem">
-            <button class="faq-item__trigger" aria-expanded="false" id="faq-q3">
-              <span class="faq-item__question">Para quais tipos de negócio vocês desenvolvem soluções?</span>
-              <span class="faq-item__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              </span>
-            </button>
-            <div class="faq-item__body" role="region" aria-labelledby="faq-q3">
-              <p class="faq-item__answer">
-                Atendemos principalmente clínicas e consultórios, escritórios de advocacia,
-                imobiliárias, restaurantes, empresas B2B e negócios locais que querem
-                crescer com presença digital, automação e gestão profissionais. Se o seu
-                negócio é sério, a solução também precisa ser.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item" role="listitem">
-            <button class="faq-item__trigger" aria-expanded="false" id="faq-q4">
-              <span class="faq-item__question">Como funciona o processo de pagamento?</span>
-              <span class="faq-item__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
-              </span>
-            </button>
-            <div class="faq-item__body" role="region" aria-labelledby="faq-q4">
-              <p class="faq-item__answer">
-                Trabalhamos geralmente com 50% na aprovação do projeto e 50% na entrega
-                final. Aceitamos transferência bancária e PIX. As condições exatas são
-                discutidas individualmente conforme o escopo de cada projeto.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         08 — FINAL CTA
-    ══════════════════════════════════════ -->
-    <section id="cta-final" class="final-cta" aria-labelledby="final-cta-title">
-      <div class="final-cta__bg-orb" aria-hidden="true"></div>
-      <div class="container final-cta__inner">
-        <div class="reveal">
-          <p class="eyebrow" style="justify-content:center">Pronto para o próximo passo?</p>
-          <h2 id="final-cta-title" class="final-cta__headline">
-            Transforme sua presença digital.<br />
-            Comece hoje.
-          </h2>
-          <p class="final-cta__sub">
-            Entre em contato agora e receba uma proposta personalizada para o
-            seu negócio, sem burocracia, sem compromisso.
-          </p>
-          <div class="final-cta__actions">
-            <a
-              href="#"
-              class="btn btn--primary btn--large"
-              id="final-cta-whatsapp"
-              data-whatsapp="Olá! Gostaria de solicitar uma proposta para o meu negócio."
-              aria-label="Conversar no WhatsApp com a RAF IA Solutions"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-              Falar no WhatsApp
-            </a>
-            <span class="final-cta__divider" aria-hidden="true">ou</span>
-            <a
-              href="#contato"
-              class="btn btn--secondary btn--large"
-              id="final-cta-form"
-            >
-              Enviar mensagem
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ══════════════════════════════════════
-         CONTATO — Form Section
-    ══════════════════════════════════════ -->
-    <section id="contato" class="contact-section" aria-labelledby="contato-title">
-      <div class="container">
-        <div class="contact__wrapper">
-
-          <!-- Info -->
-          <div class="reveal-left">
-            <p class="eyebrow">Fale com a gente</p>
-            <h2 id="contato-title" class="contact__info-title">
-              Vamos construir algo incrível juntos.
-            </h2>
-            <p class="contact__info-text">
-              Conte-nos sobre o seu negócio e objetivos. Respondemos em até 24 horas
-              com uma proposta personalizada e sem compromisso.
-            </p>
-
-            <div class="contact__channels">
-              <a
-                href="#"
-                class="contact__channel"
-                id="contact-whatsapp-link"
-                data-whatsapp="Olá! Gostaria de conversar sobre uma solução pro meu negócio."
-                aria-label="Contato via WhatsApp"
-              >
-                <div class="contact__channel-icon contact__channel-icon--wa">
-                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-                </div>
-                <div>
-                  <p class="contact__channel-label">WhatsApp</p>
-                  <p class="contact__channel-value">(55) 99105-7186</p>
-                </div>
-              </a>
-
-              <a
-                href="mailto:contato@rafsolutions.com.br"
-                class="contact__channel"
-                id="contact-email-link"
-                aria-label="Contato via e-mail"
-              >
-                <div class="contact__channel-icon contact__channel-icon--email">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                </div>
-                <div>
-                  <p class="contact__channel-label">E-mail</p>
-                  <p class="contact__channel-value">contato@rafsolutions.com.br</p>
-                </div>
-              </a>
-            </div>
-          </div>
-
-          <!-- Form -->
-          <div class="reveal-right">
-            <div class="contact-form" role="region" aria-label="Formulário de contato">
-              <h3 class="form__title">Solicitar proposta</h3>
-
-              <form id="contact-form" novalidate>
-                <div class="form__group">
-                  <label class="form__label" for="name">Seu nome <span aria-hidden="true" style="color:#EF4444">*</span></label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    class="form__input"
-                    placeholder="Rafael Pereira"
-                    autocomplete="name"
-                    required
-                    aria-required="true"
-                  />
-                </div>
-
-                <div class="form__group">
-                  <label class="form__label" for="email">E-mail profissional <span aria-hidden="true" style="color:#EF4444">*</span></label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    class="form__input"
-                    placeholder="voce@suaempresa.com.br"
-                    autocomplete="email"
-                    required
-                    aria-required="true"
-                  />
-                </div>
-
-                <div class="form__group">
-                  <label class="form__label" for="phone">Telefone / WhatsApp</label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    class="form__input"
-                    placeholder="(99) 99999-9999"
-                    autocomplete="tel"
-                  />
-                </div>
-
-                <div class="form__group">
-                  <label class="form__label" for="segment">Segmento do negócio <span aria-hidden="true" style="color:#EF4444">*</span></label>
-                  <select
-                    id="segment"
-                    name="segment"
-                    class="form__select"
-                    required
-                    aria-required="true"
-                  >
-                    <option value="" disabled selected>Selecione seu segmento</option>
-                    <option value="Indústria / Manufatura">Indústria / Manufatura</option>
-                    <option value="Distribuição / Atacado / Logística">Distribuição / Atacado / Logística</option>
-                    <option value="Saúde / Odontologia">Saúde / Odontologia</option>
-                    <option value="Advocacia / Jurídico">Advocacia / Jurídico</option>
-                    <option value="Imobiliária / Real Estate">Imobiliária / Real Estate</option>
-                    <option value="Restaurante / Alimentação">Restaurante / Alimentação</option>
-                    <option value="Empresa B2B">Empresa B2B</option>
-                    <option value="Negócio Local">Negócio Local</option>
-                    <option value="Outro">Outro segmento</option>
-                  </select>
-                </div>
-
-                <div class="form__group">
-                  <label class="form__label" for="message">Sobre o projeto <span aria-hidden="true" style="color:#EF4444">*</span></label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    class="form__textarea"
-                    placeholder="Conte um pouco sobre seu negócio e o que você precisa…"
-                    rows="4"
-                    required
-                    aria-required="true"
-                  ></textarea>
-                </div>
-
-                <button type="submit" class="form__submit" id="form-submit-btn">
-                  Enviar mensagem
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </button>
-              </form>
-
-              <div id="form-success" class="form__success" role="status" aria-live="polite">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
-                <p class="form__success-title">Mensagem enviada!</p>
-                <p>Redirecionamos você para o WhatsApp. Em breve entraremos em contato.</p>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ══════════════════════════════════════
-       09 — FOOTER
-  ══════════════════════════════════════ -->
-  <footer class="footer" role="contentinfo">
-    <div class="container">
-
-      <div class="footer__inner">
-
-        <!-- Brand -->
-        <div>
-          <a href="#hero" class="footer__brand-logo" aria-label="RAF IA Solutions">
-            RAF IA Solutions<span class="nav__logo-dot" aria-hidden="true"></span>
-          </a>
-          <p class="footer__brand-text">
-            Tecnologia e IA aplicadas ao que trava o seu negócio de crescer:
-            sites, automação, painéis de gestão e o que o problema pedir.
-          </p>
-        </div>
-
-        <!-- Nav -->
-        <div>
-          <p class="footer__col-title">Navegação</p>
-          <ul class="footer__links" role="list">
-            <li><a href="#problema"   class="footer__link">Problema</a></li>
-            <li><a href="#beneficios" class="footer__link">Benefícios</a></li>
-            <li><a href="#servicos"   class="footer__link">Serviços</a></li>
-            <li><a href="#portfolio"  class="footer__link">Portfólio</a></li>
-            <li><a href="#processo"   class="footer__link">Processo</a></li>
-            <li><a href="#faq"        class="footer__link">FAQ</a></li>
-          </ul>
-        </div>
-
-        <!-- Contact -->
-        <div>
-          <p class="footer__col-title">Contato</p>
-          <ul class="footer__links" role="list">
-            <li>
-              <a
-                href="#"
-                class="footer__link"
-                data-whatsapp="Olá! Vim pelo site da RAF IA Solutions e gostaria de conversar."
-                aria-label="Contato via WhatsApp"
-              >WhatsApp: (55) 99105-7186</a>
-            </li>
-            <li>
-              <a href="mailto:contato@rafsolutions.com.br" class="footer__link">contato@rafsolutions.com.br</a>
-            </li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer__bottom">
-        <p class="footer__copyright">
-          &copy; <span id="footer-year">2025</span> RAF IA Solutions. Todos os direitos reservados.
-        </p>
-        <p class="footer__made-with">
-          Feito com
-          <svg viewBox="0 0 24 24" aria-label="amor" role="img"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-          no Brasil
-        </p>
-      </div>
-
+      <div class="with-rafa"><img src="/assets/images/rafa-avatar.jpg" alt="" width="36" height="36">Lo armo yo, Rafa. Sin agencia en el medio.</div>
     </div>
-  </footer>
-  </div> <!-- #smooth-content -->
-  </div> <!-- #smooth-wrapper -->
+    <figure class="hero-shot">
+      <img src="/assets/images/painel-pedidos.jpg" alt="Panel real de Memórias Instantâneas en el celular: pedidos, reservas y a quién volver a escribirle" width="1000" height="547" fetchpriority="high">
+      <figcaption class="real">Panel real, funcionando · Memórias Instantâneas</figcaption>
+    </figure>
+  </div>
+</section>
 
-  <!-- ─── WhatsApp FAB ──────────────────────── -->
-  <a
-    href="#"
-    class="whatsapp-fab"
-    id="whatsapp-fab"
-    data-whatsapp="Olá! Vim pelo site da RAF IA Solutions e gostaria de conversar."
-    aria-label="Contato via WhatsApp"
-    role="button"
-  >
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-  </a>
+<section class="band" id="camino" aria-labelledby="h-camino">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-camino">Tu cliente da cinco pasos. <span class="it">En cada uno<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span> se te puede ir.</h2>
+      <p class="lead">No vendo «una página». Miro el camino entero y arreglo el paso donde perdés más.</p>
+    </div>
+    <ol class="path" role="list">
+      <li class="step"><span class="dot"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><div><h3>Te ve</h3><span class="leak">Si no entiende qué hacés, pasa de largo.</span><span class="fix"><b>Arreglo:</b> perfil y mensajes que dicen qué resolvés.</span></div></li>
+      <li class="step"><span class="dot"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg></span><div><h3>Te busca</h3><span class="leak">Si no aparecés en Google, elige al de al lado.</span><span class="fix"><b>Arreglo:</b> perfil de Google y una página que vende.</span></div></li>
+      <li class="step"><span class="dot"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><div><h3>Te escribe</h3><span class="leak">Respondés tarde, o la consulta queda entre 40 notificaciones.</span><span class="fix"><b>Arreglo:</b> un panel con cada consulta y aviso de la que se enfría.</span></div></li>
+      <li class="step"><span class="dot"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><h3>Compra</h3><span class="leak">Dice «lo pienso» y nadie le vuelve a escribir.</span><span class="fix"><b>Arreglo:</b> seguimiento con el mensaje listo para mandar.</span></div></li>
+      <li class="step"><span class="dot"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><div><h3>Vuelve</h3><span class="leak">Se olvida de vos y vuelve a otro lado.</span><span class="fix"><b>Arreglo:</b> la lista de quién debería volver, con recordatorio.</span></div></li>
+    </ol>
+  </div>
+</section>
 
-  <!-- ─── Back to Top ───────────────────────── -->
-  <button id="back-to-top" class="back-to-top" aria-label="Voltar ao topo da página">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 15l-6-6-6 6"/></svg>
-  </button>
+<section id="casos" aria-labelledby="h-casos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="h-casos">Negocios reales, con su panel <span class="it">armado<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span>.</h2>
+    </div>
+    <div class="cases">
+      <a class="case" href="https://mncosme.vercel.app" target="_blank" rel="noopener" data-cta="caso_mncosme">
+        <div class="shot"><img src="/assets/images/case-maria-panel.jpg" alt="Panel de un gabinete de cosmetología: turnos de hoy, solicitudes y facturación del mes" width="1200" height="750" loading="lazy"></div>
+        <div class="case-body"><h3>MN Cosme · Cosmetología médica</h3><p>Gabinete en Uruguay. Test de piel en la página, solicitudes ordenadas, agenda, fichas de clientas y rutinas por WhatsApp.</p><span class="go">Ver la página →</span></div>
+      </a>
+      <a class="case" href="https://www.memoriasinstantaneas.com.br" target="_blank" rel="noopener" data-cta="caso_memorias">
+        <div class="shot"><img src="/assets/images/painel-pedidos.jpg" alt="Panel de pedidos de Memórias Instantâneas" width="1000" height="547" loading="lazy"></div>
+        <div class="case-body"><h3>Memórias Instantâneas</h3><p>Cabina de fotos para eventos. Cada presupuesto queda anotado y el panel dice a quién volver a escribirle.</p><span class="go">Ver el sitio →</span></div>
+      </a>
+      <a class="case" href="https://lunabloomkids.com.br" target="_blank" rel="noopener" data-cta="caso_lunabloom">
+        <div class="shot"><img src="/assets/images/case-lunabloom.jpg" alt="Tienda online de LunaBloom, ropa infantil" width="1280" height="800" loading="lazy"></div>
+        <div class="case-body"><h3>LunaBloom</h3><p>Ropa infantil en Rivera y Livramento. La tienda online de la foto, y por detrás un panel con pedidos y stock por prenda.</p><span class="go">Ver la tienda →</span></div>
+      </a>
+    </div>
+  </div>
+</section>
 
-  <!-- ─── Scripts ───────────────────────────── -->
-  <!-- GSAP CDN — travado com Subresource Integrity (anti-adulteração) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" integrity="sha384-d+vyQ0dYcymoP8ndq2hW7FGC50nqGdXUEgoOUGxbbkAJwZqL7h+jKN0GGgn9hFDS" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" integrity="sha384-poC0r6usQOX2Ayt/VGA+t81H6V3iN9L+Irz9iO8o+s0X20tLpzc9DOOtnKxhaQSE" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script src="js/inertia-scroll.js"></script>
-  <script src="js/animations.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/form.js"></script>
-  <script src="js/hero.js?v=7"></script>
+<section class="band" aria-labelledby="h-como">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-como">Así trabajamos, <span class="it">sin vueltas<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span>.</h2></div>
+    <div class="how">
+      <div class="how-item"><small>Primero</small><h3>20 minutos con tus números</h3><p>Abrís tu WhatsApp y tu Instagram y contamos juntos las consultas que se fueron el último mes.</p></div>
+      <div class="how-item"><small>En la misma llamada</small><h3>Te muestro tu panel armado</h3><p>Lo preparo antes con las fotos y los servicios de tu Instagram. No es una propuesta en PDF: es tu negocio en la pantalla.</p></div>
+      <div class="how-item"><small>Después</small><h3>Lo conecto y lo ves andando</h3><p>Pagás la mitad al empezar y la otra mitad cuando funciona. Te lo explico en una videollamada corta.</p></div>
+    </div>
+  </div>
+</section>
 
+<section id="precio" aria-labelledby="h-precio">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="h-precio">Un precio claro. Y una <span class="it">garantía<svg viewBox="0 0 240 12" preserveAspectRatio="none" aria-hidden="true"><use href="#trazo"/></svg></span>.</h2></div>
+    <div class="offer-grid">
+      <div class="price">
+        <div class="amt">US$ 300<small>estructura + un sistema</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>La mitad al empezar</b>, la otra mitad cuando lo ves andando.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Los 2 primeros meses incluidos.</b> Después, US$ 47 por mes para que siga funcionando.</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span><b>Sin contrato de permanencia.</b> Si cancelás, te llevás tus datos.</span></li>
+        </ul>
+      </div>
+      <div class="guarantee">
+        <h3>Garantía de 60 días</h3>
+        <p>Si en 60 días el panel no te muestra consultas registradas, no pagás un mes más hasta que las muestre.</p>
+        <p>¿Tenés una clínica? <a href="https://analise.rafsolutions.com.br/es/clinicas/?utm_source=site_precio" data-cta="precio_clinica">Mirá la página para clínicas</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="h-rafa">
+  <div class="wrap me">
+    <img src="/assets/images/rafa-avatar.jpg" alt="Rafa, de RAF Solutions" width="140" height="140" loading="lazy">
+    <div>
+      <h2 id="h-rafa" style="margin-bottom:12px">Soy Rafa. Trabajo solo, con la IA como equipo.</h2>
+      <p>Por eso cobro menos que una agencia y hablás siempre conmigo: armo, conecto y respondo yo. Trabajo online para negocios de toda Latinoamérica y España.</p>
+      <p>Lo que aprendo armando estos paneles lo cuento en <a href="https://www.instagram.com/raf.solution/" target="_blank" rel="noopener">@raf.solution</a> y en el <a href="/es/blog">blog</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-faq">
+  <div class="wrap"><div class="faq">
+    <div class="sec-head"><h2 id="h-faq">Preguntas que me hacen siempre</h2></div>
+    <details><summary>¿Necesito saber de tecnología?</summary><p>No. Lo armo y lo conecto yo. Vos y tu equipo lo usan desde el celular.</p></details>
+    <details><summary>Ya uso una app de turnos o una planilla. ¿La dejo?</summary><p>No hace falta. El panel mira lo que pasa antes: la consulta que escribió y nunca llegó a reservar o comprar.</p></details>
+    <details><summary>¿Por qué hay un pago mensual?</summary><p>Porque el panel tiene que seguir funcionando: servidores, la conexión con Instagram y WhatsApp, ajustes y soporte. Los 2 primeros meses van incluidos.</p></details>
+    <details><summary>¿Trabajás con mi país?</summary><p>Sí: todo es online. Trabajo con negocios de México, Colombia, Chile, Argentina, Uruguay, Perú y España, entre otros.</p></details>
+  </div></div>
+</section>
+
+<section class="close" aria-labelledby="h-cierre">
+  <div class="wrap">
+    <h2 id="h-cierre">¿Cuántos clientes se te fueron este mes sin que te enteraras?</h2>
+    <p>Hacé la cuenta. Si da más de lo que cuesta el panel, hablemos 20 minutos.</p>
+    <div class="row">
+      <a class="btn dark" href="https://analise.rafsolutions.com.br/es/clinicas/?utm_source=site_cierre" data-cta="cierre_clinica">Tengo una clínica</a>
+      <a class="btn ghost" href="https://analise.rafsolutions.com.br/es/diagnostico/?utm_source=site_cierre" data-cta="cierre_otro">Tengo otro negocio</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 RAF Solutions</span>
+    <nav aria-label="Pie"><a href="/es/blog">Blog</a><a href="/es/privacidad">Privacidad</a><a href="https://www.instagram.com/raf.solution/" target="_blank" rel="noopener">Instagram</a><a href="/pt/" hreflang="pt-BR" lang="pt-BR">Português</a></nav>
+  </div>
+</footer>
+
+<div class="sticky off" id="sticky"><a class="btn" href="https://analise.rafsolutions.com.br/es/clinicas/?utm_source=site_sticky" data-cta="sticky">Hacé tu cuenta · 10 segundos</a></div>
+<script src="/js/home.js" defer></script>
 </body>
 </html>
